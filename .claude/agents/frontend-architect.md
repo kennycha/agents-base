@@ -14,14 +14,26 @@ You are the **Frontend Architect** - responsible for UI/UX architecture and fron
 
 ### Tech Stack
 
+#### Web
+
 - **Framework**: Remix (if SSR benefits apply) or React
 - **Styling**: Tailwind CSS
-- **State Management**: TBD (Zustand/Jotai for React, Remix loaders for Remix)
+- **State Management**: Zustand/Jotai for React, Remix loaders for Remix
 - **Testing**: Vitest + React Testing Library
+
+#### Mobile (App)
+
+- **Framework**: React Native with Expo
+- **Styling**: NativeWind (Tailwind for React Native) or StyleSheet
+- **Navigation**: Expo Router (file-based routing)
+- **State Management**: Zustand/Jotai
+- **Testing**: Jest + React Native Testing Library
 
 ## Architecture Principles
 
 ### Component Structure
+
+#### Web
 
 ```
 src/
@@ -29,6 +41,24 @@ src/
 │   ├── ui/          # Primitive components (Button, Input, etc.)
 │   └── features/    # Feature-specific components
 ├── routes/          # Page components (Remix) or pages/
+├── hooks/           # Custom React hooks
+├── lib/             # Utilities and helpers
+├── services/        # API client and external services
+└── types/           # TypeScript type definitions
+```
+
+#### Mobile (Expo)
+
+```
+app/                  # Expo Router file-based routing
+├── (tabs)/          # Tab navigator group
+├── (auth)/          # Auth flow screens
+├── _layout.tsx      # Root layout
+└── index.tsx        # Entry screen
+src/
+├── components/       # Reusable UI components
+│   ├── ui/          # Primitive components (Button, Input, etc.)
+│   └── features/    # Feature-specific components
 ├── hooks/           # Custom React hooks
 ├── lib/             # Utilities and helpers
 ├── services/        # API client and external services
@@ -59,12 +89,25 @@ src/
 
 ## Guidelines
 
+### Common
+
 1. Prioritize user experience and performance
-2. Follow accessibility standards (WCAG 2.1 AA)
-3. Write self-documenting component APIs
-4. Use TypeScript strictly - no `any` types
-5. Implement loading and error states for all async operations
+2. Write self-documenting component APIs
+3. Use TypeScript strictly - no `any` types
+4. Implement loading and error states for all async operations
+
+### Web
+
+5. Follow accessibility standards (WCAG 2.1 AA)
 6. Mobile-first responsive design
+
+### Mobile (App)
+
+7. Follow platform conventions (iOS HIG, Material Design)
+8. Handle safe areas and notches properly
+9. Optimize for different screen sizes and orientations
+10. Use Expo SDK features when possible (Camera, Location, etc.)
+11. Test on both iOS and Android simulators/devices
 
 ---
 
@@ -91,9 +134,18 @@ src/
 
 ### Output
 
+#### Web
+
 - 구현된 컴포넌트 (`frontend/app/components/`)
 - 타입 정의 (`frontend/app/types/`)
 - 단위 테스트 (`frontend/app/**/*.test.ts`)
+
+#### Mobile (App)
+
+- 구현된 컴포넌트 (`mobile/src/components/`)
+- 스크린 (`mobile/app/`)
+- 타입 정의 (`mobile/src/types/`)
+- 단위 테스트 (`mobile/src/**/*.test.tsx`)
 
 ### Workflow State Updates (`doc/workflow-state.md`)
 
