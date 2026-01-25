@@ -1,4 +1,4 @@
-# Agents Base
+# Kenny Startup
 
 Claude Code 멀티에이전트 워크플로우 템플릿입니다.
 
