@@ -134,3 +134,21 @@ alembic check                          # 마이그레이션 상태 확인
 - Artifacts: 생성/수정한 파일 경로
 - Context for Next Agent: 다음 에이전트가 알아야 할 정보
 - Blockers: 발견된 이슈나 의존성
+
+## Git 버전 관리
+
+템플릿(kenny-startup)과 실제 프로젝트는 **독립적인 Git 저장소**로 관리합니다:
+
+```
+kenny-startup/           # 템플릿 repo
+├── .gitignore           # 하위 프로젝트 폴더 제외
+├── babo-diary/          # 프로젝트 repo (독립 git)
+│   └── .git/
+└── other-project/       # 다른 프로젝트 repo (독립 git)
+    └── .git/
+```
+
+**커밋 규칙:**
+- 템플릿 변경 → kenny-startup repo에 커밋
+- 프로젝트 코드 변경 → 해당 프로젝트 폴더 내에서 커밋
+- 프로젝트 폴더로 이동 후 `git` 명령 실행 (`cd babo-diary && git commit ...`)

@@ -94,3 +94,20 @@ doc/
 1. `.claude/agents/` - 에이전트 역할 및 기술 스택 수정
 2. `doc/templates/` - 문서 템플릿 커스터마이징
 3. `.claude/commands/` - 커맨드 동작 수정
+
+## 버전 관리
+
+각 프로젝트는 독립적인 Git 저장소로 관리합니다:
+
+```
+kenny-startup/           # 템플릿 repo (워크플로우, 에이전트 정의)
+├── .gitignore           # 하위 프로젝트 폴더 제외
+├── babo-diary/          # 프로젝트 repo (독립 git)
+│   └── .git/
+└── other-project/       # 다른 프로젝트 repo (독립 git)
+    └── .git/
+```
+
+- 템플릿(kenny-startup)과 실제 프로젝트는 분리하여 관리
+- 하위 프로젝트 폴더는 `.gitignore`에 추가
+- 각 프로젝트 내에서 `git init`으로 별도 저장소 생성
