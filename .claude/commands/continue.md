@@ -23,7 +23,7 @@
 ## Behavior
 
 1. `doc/workflow-state.md`에서 워크플로우 상태 확인
-2. 해당 worktree로 컨텍스트 전환
+2. 해당 브랜치로 체크아웃
 3. 마지막 에이전트/단계부터 작업 재개
 4. `workflow-state.md` 상태를 `in_progress`로 업데이트
 
@@ -50,7 +50,7 @@ Branch:   major/github-integration
 Phase:    development
 Agent:    Backend Architect
 
-Switched to worktree: .worktrees/major-github-integration/
+Switched to branch: major/github-integration
 
 Continuing from: Backend Architect
 Previous blocker: OAuth scope 확인 필요 (resolved)

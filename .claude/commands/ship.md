@@ -135,8 +135,8 @@ Branch: <branch>
    - Status: `completed`
    - PR URL 기록
 
-2. Worktree 정리 (선택)
-   - PR merge 후 worktree 삭제 제안
+2. 브랜치 정리 (선택)
+   - PR merge 후 feature 브랜치 삭제 제안
 
 ## Output
 

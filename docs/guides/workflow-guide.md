@@ -9,7 +9,7 @@
 
 ## Core Principles
 
-1. **Git Worktree 기반 병렬 작업** - 여러 에이전트가 동시에 변경사항 접근 가능
+1. **Git 브랜치 기반 작업** - feature 브랜치에서 작업 후 main에 머지
 2. **상태 기반 워크플로우** - `workflow-state.md`로 현재 상태 추적
 3. **자동 핸드오프** - 작업 완료 조건 충족 시 다음 단계 자동 진행
 4. **최소 개입** - 사용자는 시작과 승인만, 중간 과정은 자동화
@@ -45,14 +45,13 @@ patch:  Problem Solver →                                       Tester → Revi
 
 ---
 
-## Git Worktree Structure
+## Git Branch Structure
 
 ```bash
-project/                       # main branch (stable)
-├── .worktrees/
-│   ├── major-xxx/             # major change worktree
-│   ├── minor-yyy/             # minor change worktree
-│   └── patch-zzz/             # patch worktree
+main                          # 안정 브랜치
+├── major/xxx                 # major feature 브랜치
+├── minor/yyy                 # minor feature 브랜치
+└── patch/zzz                 # patch 브랜치
 ```
 
 ---
@@ -264,7 +263,7 @@ commit → push → PR → merge
 
 **동작:**
 
-1. Git worktree 생성 (`<track>/<slugified-description>`)
+1. Git 브랜치 생성 및 체크아웃 (`<track>/<slugified-description>`)
 2. `workflow-state.md` 초기화
 3. Track에 맞는 첫 에이전트 자동 호출
 
@@ -307,7 +306,7 @@ commit → push → PR 생성
                                │
                                ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  1. Git worktree 생성                                            │
+│  1. Git 브랜치 생성 및 체크아웃                                    │
 │  2. workflow-state.md 초기화                                     │
 │  3. Planner 에이전트 호출                                         │
 └─────────────────────────────────────────────────────────────────┘
@@ -354,7 +353,7 @@ commit → push → PR 생성
                                │
                                ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  1. Git worktree 생성                                            │
+│  1. Git 브랜치 생성 및 체크아웃                                    │
 │  2. workflow-state.md 초기화                                     │
 │  3. Problem Solver 에이전트 호출                                  │
 └─────────────────────────────────────────────────────────────────┘
@@ -407,7 +406,7 @@ commit → push → PR 생성
 /start major GitHub 연동 추가
 
 # → 자동으로:
-#    - git worktree 생성 (major/github-integration)
+#    - git 브랜치 생성 (major/github-integration)
 #    - Planner → PRD 작성
 #    - Frontend + Backend + DevOps 병렬 개발
 #    - Integration → Testing → Review → Wrapup
@@ -426,7 +425,7 @@ commit → push → PR 생성
 /start minor 검색 필터 기능
 
 # → 자동으로:
-#    - git worktree 생성 (minor/search-filter)
+#    - git 브랜치 생성 (minor/search-filter)
 #    - Planner → PRD 작성
 #    - Frontend + Backend 병렬 개발
 #    - Integration → Testing → Review → Wrapup
@@ -442,7 +441,7 @@ commit → push → PR 생성
 /start patch 검색 결과 정렬 버그 수정
 
 # → 자동으로:
-#    - git worktree 생성 (patch/fix-search-sorting)
+#    - git 브랜치 생성 (patch/fix-search-sorting)
 #    - Problem Solver → 버그 분석 및 수정
 #    - Tester → Review → Wrapup (간소화)
 

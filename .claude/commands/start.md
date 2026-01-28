@@ -25,10 +25,10 @@
 
 ## Behavior
 
-1. **Git Worktree 생성**
+1. **Git 브랜치 생성**
 
    - 브랜치명: `<track>/<slugified-description>`
-   - 위치: `.worktrees/<track>-<slug>/`
+   - 메인 브랜치에서 새 브랜치 생성 후 체크아웃
 
 2. **workflow-state.md 초기화**
 
