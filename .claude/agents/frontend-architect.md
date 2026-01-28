@@ -131,6 +131,7 @@ src/
 ### Reference
 
 - **디자인 시스템**: `doc/design-system.md` - 컬러, 타이포그래피, 스페이싱 등 구현 시 참조
+- **디자인 초안**: `docs/DESIGN_DRAFT/` - 스크린별 디자인 이미지(screen.png)와 HTML 코드(code.html)가 있으면 **최우선으로 참고**하여 구현. 디자인 초안이 있는 화면은 반드시 해당 디자인을 따를 것.
 
 ### Output
 
