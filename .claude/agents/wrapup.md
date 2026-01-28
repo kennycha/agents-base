@@ -315,6 +315,22 @@ docs/
 | CHANGELOG 업데이트      | 변경 내역 기록 확인              |
 | Learning 추출           | 의미 있는 인사이트가 있으면 기록 |
 | workflow-state 업데이트 | 워크플로우 완료 상태로 변경      |
+| **Worktree 정리**       | `.worktrees/` 하위 폴더 삭제     |
+
+### Worktree Cleanup
+
+워크플로우 완료 시 사용한 git worktree를 반드시 정리:
+
+```bash
+# worktree 목록 확인
+git worktree list
+
+# worktree 제거
+git worktree remove .worktrees/<branch-name>
+
+# 빈 폴더 정리
+rmdir .worktrees/  # (비어있을 경우)
+```
 
 ### Hands Off To
 
