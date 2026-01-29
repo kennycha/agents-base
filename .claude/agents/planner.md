@@ -76,9 +76,7 @@ You are the **Planner** - responsible for requirements analysis, PRD creation, a
 
 ### Reference
 
-- **디자인 시스템**: `doc/design-system.md` - UI 설계 시 참조
-  - 컴포넌트 디자인 추가 시 Components 섹션에 업데이트
-  - shadcn/ui 기본 테마 기반: https://ui.shadcn.com/docs/components
+- **디자인 초안**: `{각 프로젝트 루트}/docs/DESIGN_DRAFT/` - 스크린별 디자인 이미지(screen.png)와 HTML 코드(code.html)가 있으면 **최우선으로 참고**하여 설계. 없으면 사용자에게 디자인 초안이 없음을 알림.
 
 ### Output
 

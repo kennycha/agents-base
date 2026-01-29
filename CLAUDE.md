@@ -11,6 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### Workflow Tracks
 
 변경 범위에 따라 3가지 track 지원:
+
 - **major**: 대규모 기능/아키텍처 변경 → Planner → [Frontend + Backend + DevOps] → Integrator → Tester → Reviewer → Wrapup
 - **minor**: 새 기능/개선 → Planner → [Frontend + Backend] → Integrator → Tester → Reviewer → Wrapup
 - **patch**: 버그 수정 → Problem Solver → Tester → Reviewer → Wrapup
@@ -18,6 +19,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### Tech Stack
 
 **Frontend (Web)**
+
 - Framework: Remix (SSR) 또는 React
 - Styling: Tailwind CSS
 - State: Zustand/Jotai
@@ -25,11 +27,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - E2E: Playwright
 
 **Frontend (Mobile)**
+
 - Framework: React Native + Expo
 - Routing: Expo Router
 - Styling: NativeWind
 
 **Backend**
+
 - Framework: FastAPI (Python 3.11+)
 - Database: PostgreSQL + SQLAlchemy/SQLModel
 - Cache: Redis
@@ -50,8 +54,7 @@ docs/
 ├── templates/        # 문서 템플릿 (Pitch, ADR, Learning, Report)
 ├── guides/           # 가이드 문서
 ├── workflow-state.md # 현재 워크플로우 상태
-├── api-spec.md       # API 스펙
-└── design-system.md  # 디자인 시스템
+└── api-spec.md       # API 스펙
 
 frontend/app/         # Web frontend (Remix/React)
 mobile/               # Mobile app (Expo)
@@ -99,7 +102,6 @@ alembic check                          # 마이그레이션 상태 확인
 
 ## Key References
 
-- **디자인 시스템**: `docs/design-system.md` - shadcn/ui 기반 컬러, 타이포그래피, 스페이싱
 - **API 스펙**: `docs/api-spec.md` - 공통 응답 형식, 에러 코드, 인증 방식
 - **테스트 가이드**: `docs/guides/test-guide.md` - 테스트 전략, 커버리지 요구사항
 - **워크플로우 가이드**: `docs/guides/workflow-guide.md` - 에이전트 완료 조건, 핸드오프 프로토콜
@@ -111,18 +113,21 @@ alembic check                          # 마이그레이션 상태 확인
 ## Code Conventions
 
 ### Frontend
+
 - TypeScript strict mode (no `any`)
 - 컴포넌트와 테스트 파일은 동일 위치 (`Component.tsx`, `Component.test.tsx`)
 - WCAG 2.1 AA 접근성 준수
 - Mobile-first 반응형 디자인
 
 ### Backend
+
 - RESTful API 컨벤션
 - async/await for I/O
 - Repository pattern + Service layer
 - 응답 형식: `{ success, data, error, meta }`
 
 ### Testing
+
 - 테스트 커버리지: 단위 70% 이상, 통합 50% 이상, E2E 크리티컬 패스 100%
 - 네이밍: `test_<function>_<scenario>_<expected>` (Python), describe/it 구조 (TypeScript)
 - AAA 패턴 (Arrange, Act, Assert)
@@ -130,6 +135,7 @@ alembic check                          # 마이그레이션 상태 확인
 ## Handoff Protocol
 
 에이전트 간 인수인계 시 포함할 정보:
+
 - Completed: 완료한 작업 목록
 - Artifacts: 생성/수정한 파일 경로
 - Context for Next Agent: 다음 에이전트가 알아야 할 정보
@@ -149,6 +155,7 @@ kenny-startup/           # 템플릿 repo
 ```
 
 **커밋 규칙:**
+
 - 템플릿 변경 → kenny-startup repo에 커밋
 - 프로젝트 코드 변경 → 해당 프로젝트 폴더 내에서 커밋
 - 프로젝트 폴더로 이동 후 `git` 명령 실행 (`cd babo-diary && git commit ...`)
